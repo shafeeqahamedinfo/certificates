@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #141E30;
+      color: white;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      background: red;
+      color: white;
+      cursor: pointer;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📊 Admin Dashboard</h1>
+
+<div class="card">
+  <h3>Add Winner</h3>
+
+  <input id="name" placeholder="Name">
+  <input id="roll" placeholder="Roll">
+  <input id="event" placeholder="Event">
+  <input id="date" type="date">
+  <input id="position" placeholder="1st / 2nd / 3rd">
+
+  <button onclick="addCertificate()">Add Certificate</button>
+
+  <p id="msg"></p>
+</div>
+
+<div class="card">
+  <h3>All Certificates</h3>
+  <div id="list"></div>
+</div>
+
+<button onclick="logout()">Logout</button>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

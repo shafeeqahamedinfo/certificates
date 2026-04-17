@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Certificate Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>/* Layout fix */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Search section */
+.search-box {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* Certificate BELOW */
+.certificate {
+  margin-top: 40px;   /* 🔥 THIS MAKES IT DOWN SIDE */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Certificate size fix */
+.cert-container {
+  width: 900px;
+  max-width: 100%;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .cert-container {
+    width: 100%;
+  }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 class="title">🎓 Certificate Verification</h1>
+
+  <div class="form-box">
+    <input id="nameInput" placeholder="Enter Name">
+    <input id="rollInput" placeholder="Enter Roll Number">
+    <input id="eventInput" placeholder="Enter Event">
+
+    <button onclick="search()" class="btn">Search Certificate</button>
+  </div>
+<br>
+  <div id="loader" class="loader hidden"></div>
+  <p id="msg"></p>
+
+  <!-- CERTIFICATE -->
+  
+
+</div>
+<div id="certificate" class="certificate hidden">
+
+    <div class="cert-container">
+
+      <div class="border"></div>
+
+     <h1 class="cert-title"> COMPSEM '26</h1>
+      <h1 class="cert-title">Certificate of apprection</h1>
+
+      <p>This is proudly presented to</p>
+      <h2 id="cName" class="name"></h2>
+      <p>for securing</p>
+      <h2 id="cPosition" class="position"></h2>
+      <p>in the event</p>
+      <h3 id="cEvent" class="event"></h3>
+      <p>Date: <span id="cDate"></span></p>
+      <div class="sign-area">
+        <div>
+          <div class="line"></div>
+          <p>HEAD,DEPT OF CSE Signature</p>
+        </div>
+
+        <div>
+          <div class="line"></div>
+          <p>DEAN, FEAT</p>
+        </div>
+      </div>
+
+      <p class="cert-id">ID: <span id="cID"></span></p>
+
+    </div>
+<br>
+    <button onclick="downloadPDF()" class="btn">Download PDF</button>
+
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
